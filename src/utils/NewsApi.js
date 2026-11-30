@@ -16,13 +16,12 @@ class NewsApi {
     return fetch(finalUrl)
       .then((res) => this.checkResponse(res))
       .then((data) => {
-        console.log("Respuesta desde mi Backend:", data);
         return data;
       });
   }
 }
 
-import { BASE_URL } from "./constants";
+const BASE_URL = import.meta.env.VITE_BASE_URL;
 
 export const newsApi = new NewsApi({
   baseUrl: BASE_URL,
